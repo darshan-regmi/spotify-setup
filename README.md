@@ -174,12 +174,17 @@ rm -rf ~/spotify-setup ~/.config/spicetify/Themes/AppleMusicMac
   loader that imports the bundle from jsDelivr (`@main`) on every launch, so that
   code is not pinned by this repo. That is the project's official method and
   exactly what a Marketplace install writes.
-- **No playback-speed control for music, by design of the client.** Spotify's
+- **No playback-speed control for music in the desktop client.** Spotify's
   player exposes `Spicetify.Platform.PlayerAPI.setSpeed`, but for a music track
   it refuses with `not_supported_by_content_type`; its own speed UI is gated on
-  the item being a podcast/audiobook episode. No extension can work around a
-  refusal from the native player. Podcasts and audiobooks keep their built-in
-  speed control.
+  the item being a podcast/audiobook episode. The community extension
+  [Dial](https://github.com/eliottscherrer/dial) instead injects the
+  undocumented `item.speed` / `audio.pitch_factor` track metadata Harmony reads;
+  it was tried on Spotify 1.3.14 / macOS and the client ignored both keys
+  (`Dial.support` false, playback measured 0.93x at a 1.25x setting), so it is
+  not installed. Podcasts and audiobooks keep their built-in speed control; the
+  Spotify **web** player in a browser can run faster with the "Spotify Playback
+  Speed" browser extension.
 - This repo does not block Spotify updates, remove ads, or unlock paid features.
 
 ## Credits & licence
